@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#14081d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>2027 跨年 & 生日快乐 ♥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body class="is-locked">
+  <!-- 全屏玫瑰星空 + 飘落花瓣 + 交互式烟花画布 -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+  <!-- 彩带礼花画布 -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <!-- 星愿孔明灯/轻触爱心漂浮层 -->
+  <div id="lantern-layer" aria-hidden="true"></div>
+
+  <!-- 浪漫晚霞星云光晕 -->
+  <div class="ambient-aurora" aria-hidden="true">
+    <span class="aurora-blob blob-1"></span>
+    <span class="aurora-blob blob-2"></span>
+    <span class="aurora-blob blob-3"></span>
+    <span class="aurora-blob blob-4"></span>
+  </div>
+
+  <!-- ==================== 开场浪漫礼物幕布 ==================== -->
+  <section id="opening-gate" class="opening-gate" aria-label="开启浪漫礼物">
+    <div class="opening-card">
+      <div class="opening-emblem" aria-hidden="true">
+        <span class="emblem-ring ring-outer"></span>
+        <span class="emblem-ring ring-inner"></span>
+        <span class="emblem-heart">♥</span>
+      </div>
+      <p class="opening-badge" id="opening-badge">2026.11.20 初遇 ♥ 2027.01.01 跨年 & 生日</p>
+      <h1 class="opening-title" id="opening-title">致我最偏爱的女孩</h1>
+      <p class="opening-subtitle" id="opening-subtitle">
+        2026 年最大的幸运，是在 11 月 20 日遇见了你。在 2027 新年零点与你生日撞个满怀的夜晚，我为你藏了一整片玫瑰星河。
+      </p>
+      <button id="open-gift-btn" class="btn-rose-gold" type="button">
+        <span class="btn-shimmer"></span>
+        <span id="opening-btn-text">拆开你的 2027 浪漫礼物</span>
+      </button>
+      <p class="opening-tip" id="opening-tip">建议调大音量或戴上耳机，轻点开启属于我们的心动时刻 ♥</p>
+    </div>
+  </section>
+
+  <!-- ==================== 顶部悬浮导航栏 ==================== -->
+  <header class="floating-header" id="floating-header">
+    <div class="header-inner">
+      <a href="#hero" class="brand-mark">
+        <span class="brand-heart">♥</span>
+        <span id="nav-brand-text">2027 · 致 亲爱的</span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#hero">倒计时</a>
+        <a href="#cake">生日蛋糕</a>
+        <a href="#memories">心动回忆</a>
+        <a href="#letter">专属情书</a>
+        <a href="#gifts">恋爱礼券</a>
+      </nav>
+      <div class="header-actions">
+        <button id="music-toggle" class="icon-pill" type="button" title="播放/暂停音乐" aria-label="播放或暂停背景音乐">
+          <span class="vinyl-disc" id="vinyl-disc" aria-hidden="true">♪</span>
+          <span class="pill-label" id="music-label">音乐</span>
+        </button>
+        <button id="sky-mode-btn" class="icon-pill icon-pill-rose" type="button" title="沉浸烟花模式" aria-label="进入沉浸烟花模式">
+          <span>🎆</span>
+          <span class="pill-label">看烟花</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 沉浸烟花模式悬浮退出条 -->
+  <div class="sky-mode-hud" id="sky-mode-hud" hidden>
+    <p class="sky-hud-tip">💖 轻触夜空任意位置，为你绽放玫瑰与爱心烟花</p>
+    <div class="sky-hud-actions">
+      <button id="launch-heart-btn" class="btn-glass-sm" type="button">💖 放爱心烟花</button>
+      <button id="launch-salvo-btn" class="btn-glass-sm" type="button">🎆 浪漫齐放</button>
+      <button id="exit-sky-mode-btn" class="btn-gold-sm" type="button">返回页面</button>
+    </div>
+  </div>
+
+  <!-- ==================== 主内容区 ==================== -->
+  <main id="main-content" class="main-content">
+
+    <!-- 1. HERO & 2027 跨年倒计时 -->
+    <section id="hero" class="section hero-section">
+      <div class="container hero-container">
+        <!-- 爱情纪念时间丝带 -->
+        <div class="romance-ribbon">
+          <span>2026.11.20 相遇</span>
+          <span class="ribbon-heart">♥</span>
+          <span>2027.01.01 跨年 & 生日</span>
+        </div>
+
+        <div class="eyebrow-pill" id="hero-badge">
+          <span class="pulse-dot"></span>
+          <span id="hero-badge-text">2026.11.20 相遇 → 一起迎来的第一个跨年 & 生日</span>
+        </div>
+
+        <h1 class="hero-title" id="hero-title">
+          <span class="hero-name" id="hero-girlfriend-name">亲爱的</span><span class="hero-comma">，</span><br />
+          <span class="hero-gradient-text" id="hero-headline">2027 跨年 & 生日倒计时</span>
+        </h1>
+
+        <p class="hero-subtitle" id="hero-subtitle">
+          虽然我们是在这个冬天才刚刚相遇，但从 11 月 20 日起，我往后的每一个新年与生日愿望里，全都是你。
+        </p>
+
+        <!-- 倒计时四格（移动端自适应四列等宽不溢出） -->
+        <div class="countdown-grid" id="countdown-grid" aria-live="polite">
+          <div class="time-card">
+            <div class="time-value" id="cd-days">00</div>
+            <div class="time-label">天 DAYS</div>
+          </div>
+          <div class="time-card">
+            <div class="time-value" id="cd-hours">00</div>
+            <div class="time-label">时 HOURS</div>
+          </div>
+          <div class="time-card">
+            <div class="time-value" id="cd-minutes">00</div>
+            <div class="time-label">分 MINS</div>
+          </div>
+          <div class="time-card highlight-card">
+            <div class="time-value" id="cd-seconds">00</div>
+            <div class="time-label">秒 SECS</div>
+          </div>
+        </div>
+
+        <!-- 零点盛典专属横幅（到零点或点击预览时展示） -->
+        <div class="celebration-banner" id="celebration-banner" hidden>
+          <div class="year-glow">2027</div>
+          <div class="celebration-tagline" id="celebration-tagline">HAPPY NEW YEAR & HAPPY BIRTHDAY</div>
+          <div class="celebration-chips">
+            <span>🥂 我们的第一个跨年零点</span>
+            <span>🎂 陪你过的第一个生日</span>
+            <span>💖 从 11.20 到岁岁年年</span>
+          </div>
+        </div>
+
+        <!-- 2026.11.20 相识相伴计时卡 -->
+        <div class="love-timer-pill" id="love-timer-pill">
+          <span class="heart-beat" aria-hidden="true">♥</span>
+          <span class="love-prefix">从 <em id="anniversary-label">2026.11.20</em> 遇见你，已经</span>
+          <span class="love-count-wrap">
+            <strong id="love-days">41</strong><span>天</span>
+            <span class="love-subtime" id="love-hms">00时00分00秒</span>
+          </span>
+        </div>
+
+        <!-- 快捷操作按钮 -->
+        <div class="hero-actions">
+          <button id="preview-midnight-btn" class="btn-rose-gold-outline" type="button">
+            ✨ 提前预览零点浪漫盛典
+          </button>
+          <button id="hero-heart-firework-btn" class="btn-glass" type="button">
+            💖 为她放一朵爱心烟花
+          </button>
+        </div>
+
+        <p class="tap-sky-hint">小浪漫：轻点夜空空白处，随时绽放爱心与玫瑰烟花 ♥</p>
+
+        <a href="#cake" class="scroll-cue" aria-label="向下滚动">
+          <span>继续我们的心动旅程</span>
+          <span class="scroll-arrow">↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2. 互动生日蛋糕 & 许愿区 -->
+    <section id="cake" class="section reveal-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">CHAPTER 01 · FIRST BIRTHDAY TOGETHER</span>
+          <h2 class="section-title" id="cake-title">点亮属于你的 2027 生日烛光</h2>
+          <p class="section-desc" id="cake-subtitle">
+            这是认识你的第一个生日，闭上眼睛许个愿吧——把心愿放飞进玫瑰星河，剩下的交给我来陪你实现。
+          </p>
+        </div>
+
+        <div class="cake-stage glass-panel">
+          <div class="cake-ambient-glow" id="cake-glow" aria-hidden="true"></div>
+
+          <!-- 精美 SVG 玫瑰草莓奶油生日蛋糕 -->
+          <div class="cake-visual" id="cake-visual">
+            <svg viewBox="0 0 360 320" class="cake-svg" role="img" aria-label="2027 玫瑰生日蛋糕">
+              <defs>
+                <radialGradient id="flameGrad" cx="50%" cy="65%" r="55%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="35%" stop-color="#fff0a6" />
+                  <stop offset="70%" stop-color="#ff9a52" />
+                  <stop offset="100%" stop-color="#ff4d84" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="tierTop" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffe4ef" />
+                  <stop offset="100%" stop-color="#f79fc0" />
+                </linearGradient>
+                <linearGradient id="tierBottom" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fff1e3" />
+                  <stop offset="100%" stop-color="#f5c0c9" />
+                </linearGradient>
+                <linearGradient id="plateGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#b97b6d" />
+                  <stop offset="50%" stop-color="#ffe3c4" />
+                  <stop offset="100%" stop-color="#b97b6d" />
+                </linearGradient>
+                <linearGradient id="candleGold" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#ffd59e" />
+                  <stop offset="50%" stop-color="#fff4db" />
+                  <stop offset="100%" stop-color="#e59e68" />
+                </linearGradient>
+                <linearGradient id="candleRose" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#ff96bd" />
+                  <stop offset="50%" stop-color="#ffd8e8" />
+                  <stop offset="100%" stop-color="#e05c8e" />
+                </linearGradient>
+              </defs>
+
+              <ellipse cx="180" cy="288" rx="132" ry="16" fill="rgba(0,0,0,0.35)" />
+              <ellipse cx="180" cy="276" rx="126" ry="18" fill="url(#plateGrad)" />
+              <ellipse cx="180" cy="273" rx="118" ry="14" fill="#fff5f2" opacity="0.78" />
+
+              <!-- 底层蛋糕 -->
+              <rect x="76" y="202" width="208" height="72" rx="14" fill="url(#tierBottom)" />
+              <ellipse cx="180" cy="202" rx="104" ry="14" fill="#fff7f3" />
+              <path d="M76,204 Q90,228 104,208 Q118,236 132,210 Q148,232 164,209 Q180,238 196,210 Q212,232 228,209 Q244,235 258,209 Q272,226 284,204 L284,202 L76,202 Z" fill="#fff9f6" />
+              <g fill="#f7c886">
+                <circle cx="96" cy="252" r="4" /><circle cx="116" cy="258" r="3.5" />
+                <circle cx="136" cy="252" r="4" /><circle cx="156" cy="258" r="3.5" />
+                <circle cx="180" cy="252" r="4.5" /><circle cx="204" cy="258" r="3.5" />
+                <circle cx="224" cy="252" r="4" /><circle cx="244" cy="258" r="3.5" />
+                <circle cx="264" cy="252" r="4" />
+              </g>
+
+              <!-- 上层蛋糕 -->
+              <rect x="108" y="138" width="144" height="64" rx="12" fill="url(#tierTop)" />
+              <ellipse cx="180" cy="138" rx="72" ry="11" fill="#fff0f6" />
+              <path d="M108,140 Q120,164 132,144 Q146,168 160,145 Q174,166 188,145 Q202,168 216,144 Q230,164 242,144 L252,140 L252,138 L108,138 Z" fill="#ffffff" opacity="0.94" />
+              <g>
+                <circle cx="122" cy="135" r="7" fill="#f04b7d" />
+                <circle cx="238" cy="135" r="7" fill="#f04b7d" />
+                <text x="180" y="182" text-anchor="middle" fill="#fff5f8" font-size="16">♥</text>
+                <circle cx="145" cy="176" r="3" fill="#fff5d6" />
+                <circle cx="215" cy="176" r="3" fill="#fff5d6" />
+              </g>
+              <rect x="142" y="218" width="76" height="24" rx="12" fill="#3b1630" opacity="0.88" />
+              <text x="180" y="234" text-anchor="middle" fill="#ffd9a8" font-size="11.5" font-weight="700" letter-spacing="1.5">♥ 2027 ♥</text>
+
+              <!-- 5 根精致蜡烛 -->
+              <g class="candles-group">
+                <rect x="128" y="92" width="10" height="44" rx="4" fill="url(#candleRose)" />
+                <line x1="133" y1="92" x2="133" y2="85" stroke="#473335" stroke-width="1.8" />
+                <rect x="152" y="84" width="10" height="50" rx="4" fill="url(#candleGold)" />
+                <line x1="157" y1="84" x2="157" y2="77" stroke="#473335" stroke-width="1.8" />
+                <rect x="175" y="76" width="11" height="58" rx="4" fill="url(#candleRose)" />
+                <line x1="180.5" y1="76" x2="180.5" y2="68" stroke="#473335" stroke-width="2" />
+                <rect x="199" y="84" width="10" height="50" rx="4" fill="url(#candleGold)" />
+                <line x1="204" y1="84" x2="204" y2="77" stroke="#473335" stroke-width="1.8" />
+                <rect x="222" y="92" width="10" height="44" rx="4" fill="url(#candleRose)" />
+                <line x1="227" y1="92" x2="227" y2="85" stroke="#473335" stroke-width="1.8" />
+              </g>
+
+              <!-- 摇曳的烛火 -->
+              <g class="flames-group" id="flames-group">
+                <g class="flame-unit" style="--delay:0s">
+                  <ellipse cx="133" cy="72" rx="9" ry="15" fill="url(#flameGrad)" />
+                  <ellipse cx="133" cy="76" rx="3.5" ry="6.5" fill="#fffbe6" />
+                </g>
+                <g class="flame-unit" style="--delay:0.25s">
+                  <ellipse cx="157" cy="64" rx="9.5" ry="16" fill="url(#flameGrad)" />
+                  <ellipse cx="157" cy="68" rx="3.5" ry="7" fill="#fffbe6" />
+                </g>
+                <g class="flame-unit" style="--delay:0.12s">
+                  <ellipse cx="180.5" cy="54" rx="11" ry="18" fill="url(#flameGrad)" />
+                  <ellipse cx="180.5" cy="58" rx="4" ry="8" fill="#fffbe6" />
+                </g>
+                <g class="flame-unit" style="--delay:0.35s">
+                  <ellipse cx="204" cy="64" rx="9.5" ry="16" fill="url(#flameGrad)" />
+                  <ellipse cx="204" cy="68" rx="3.5" ry="7" fill="#fffbe6" />
+                </g>
+                <g class="flame-unit" style="--delay:0.18s">
+                  <ellipse cx="227" cy="72" rx="9" ry="15" fill="url(#flameGrad)" />
+                  <ellipse cx="227" cy="76" rx="3.5" ry="6.5" fill="#fffbe6" />
+                </g>
+              </g>
+
+              <!-- 吹灭后的袅袅青烟 -->
+              <g class="smoke-group" id="smoke-group">
+                <path class="smoke-wisp" d="M133,84 Q126,68 135,54 Q142,40 132,26" />
+                <path class="smoke-wisp" d="M157,76 Q164,60 154,46 Q146,32 158,18" />
+                <path class="smoke-wisp" d="M180,68 Q172,50 183,35 Q190,22 178,8" />
+                <path class="smoke-wisp" d="M204,76 Q197,60 207,46 Q214,32 202,18" />
+                <path class="smoke-wisp" d="M227,84 Q234,68 225,54 Q218,40 228,26" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- 许愿与吹蜡烛交互区 -->
+          <div class="cake-controls">
+            <div class="wish-box">
+              <label for="wish-input" class="wish-label">✨ 写下你新的一岁最想实现的心愿</label>
+              <div class="wish-input-row">
+                <input
+                  id="wish-input"
+                  type="text"
+                  maxlength="48"
+                  placeholder="输入你的小愿望，放飞进玫瑰星河…"
+                />
+                <button id="send-wish-btn" class="btn-gold-sm" type="button">放飞星愿</button>
+              </div>
+              <div class="quick-wish-chips" id="quick-wish-chips"></div>
+            </div>
+
+            <div class="blow-actions" id="blow-actions">
+              <button id="blow-candles-btn" class="btn-rose-gold" type="button">
+                <span class="btn-shimmer"></span>
+                <span>💨 轻触吹灭生日蜡烛</span>
+              </button>
+              <button id="mic-blow-btn" class="btn-glass" type="button">
+                🎙️ 对着麦克风吹气
+              </button>
+            </div>
+
+            <div class="mic-meter" id="mic-meter" hidden>
+              <p class="mic-status" id="mic-status">请靠近麦克风轻轻吹一口气～</p>
+              <div class="mic-bar-track">
+                <div class="mic-bar-fill" id="mic-bar-fill"></div>
+              </div>
+            </div>
+
+            <div class="blown-result" id="blown-result" hidden>
+              <p class="blown-text" id="blown-text"></p>
+              <button id="relight-btn" class="btn-glass-sm" type="button">🕯️ 重新点亮蜡烛再许个愿</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 拍立得心动回忆墙 -->
+    <section id="memories" class="section reveal-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">CHAPTER 02 · SINCE 2026.11.20</span>
+          <h2 class="section-title">从初遇到跨年的心动轨迹</h2>
+          <p class="section-desc">
+            从 11 月 20 日起，关于你的每一帧画面都值得被珍藏。轻点卡片可放大重温。
+          </p>
+        </div>
+
+        <p class="mobile-swipe-hint">← 左右滑动翻看我们的回忆卡片 →</p>
+        <div class="polaroid-grid" id="polaroid-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. 火漆印专属情书 -->
+    <section id="letter" class="section reveal-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">CHAPTER 03 · LOVE LETTER</span>
+          <h2 class="section-title">写给 11 月 20 日遇见的你</h2>
+          <p class="section-desc">有些心跳加速时说不出口的话，我都悄悄折进了这封 2027 零点来信里。</p>
+        </div>
+
+        <div class="letter-stage">
+          <div class="envelope-wrapper" id="envelope-wrapper">
+            <button id="open-envelope-btn" class="envelope-button" type="button" aria-label="拆开情书信封">
+              <div class="envelope">
+                <div class="envelope-flap"></div>
+                <div class="envelope-body">
+                  <div class="envelope-stamp">11.20 ♥ 2027</div>
+                  <p class="envelope-title" id="envelope-title">寄给 2026.11.20 遇见的女孩</p>
+                  <div class="wax-seal">
+                    <span>♥</span>
+                  </div>
+                  <p class="envelope-hint" id="envelope-hint">轻点玫瑰火漆印，拆开我的心动来信</p>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <article class="letter-paper" id="letter-paper" hidden>
+            <div class="letter-paper-ornament">♥ 2026.11.20 — 2027.01.01 ♥</div>
+            <h3 class="letter-salutation" id="letter-salutation">我最爱的女孩：</h3>
+            <div class="letter-body" id="letter-body"></div>
+            <div class="letter-footer" id="letter-footer" hidden>
+              <p class="letter-closing" id="letter-closing"></p>
+              <div class="letter-sign-block">
+                <p class="letter-signature" id="letter-signature"></p>
+                <p class="letter-date" id="letter-date"></p>
+              </div>
+            </div>
+            <div class="letter-toolbar">
+              <button id="skip-typewriter-btn" class="btn-ink-sm" type="button">直接显示全文</button>
+              <button id="close-letter-btn" class="btn-ink-sm" type="button">合上信封</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 生日恋爱盲盒兑换券 & 2027 四季约定 -->
+    <section id="gifts" class="section reveal-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">CHAPTER 04 · LOVE VOUCHERS</span>
+          <h2 class="section-title">只对你生效的恋爱特权盲盒</h2>
+          <p class="section-desc">
+            每一张玫瑰金箔票券里都藏着一份专属偏爱，轻点翻转全部签收吧！
+          </p>
+        </div>
+
+        <div class="coupons-toolbar">
+          <span class="coupons-counter" id="coupons-counter">已拆开 0 / 6 份偏爱盲盒</span>
+          <button id="reveal-all-coupons-btn" class="btn-glass-sm" type="button">💖 一键签收全部</button>
+        </div>
+
+        <div class="coupons-grid" id="coupons-grid"></div>
+
+        <!-- 2027 和你一起完成的四季清单 -->
+        <div class="wishes-panel glass-panel">
+          <div class="wishes-panel-head">
+            <div>
+              <span class="section-kicker">2027 OUR FIRST FULL YEAR</span>
+              <h3 class="wishes-panel-title">2027，想和你一起补齐的春夏秋冬</h3>
+            </div>
+            <span class="wishes-progress" id="wishes-progress">0 / 6 已点亮</span>
+          </div>
+
+          <ul class="wishes-list" id="wishes-list"></ul>
+
+          <form class="add-wish-form" id="add-wish-form">
+            <input
+              id="new-bucket-input"
+              type="text"
+              maxlength="60"
+              placeholder="还有什么 2027 想和我一起做的浪漫小事？写进来…"
+            />
+            <button class="btn-gold-sm" type="submit">♥ 加入约定</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 浪漫尾声 -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-heart">♥ ✦ ♥</div>
+        <p class="footer-quote" id="footer-quote">
+          2026 年 11 月 20 日遇见你，是我今年最心动的故事；2027 年，换我继续把偏爱写给你。
+        </p>
+        <p class="footer-meta" id="footer-meta">Since 2026.11.20 · For 2027 跨年与生日专属纪念</p>
+        <button id="footer-finale-btn" class="btn-rose-gold-outline" type="button">
+          💖 再为你放一场满天玫瑰烟花
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== 移动端底部快捷导航栏 ==================== -->
+  <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="移动端底部导航">
+    <a href="#hero" class="mobile-nav-item is-active" data-section="hero">
+      <span class="mnav-icon">⏳</span>
+      <span class="mnav-text">倒计时</span>
+    </a>
+    <a href="#cake" class="mobile-nav-item" data-section="cake">
+      <span class="mnav-icon">🎂</span>
+      <span class="mnav-text">蛋糕</span>
+    </a>
+    <a href="#memories" class="mobile-nav-item" data-section="memories">
+      <span class="mnav-icon">📸</span>
+      <span class="mnav-text">回忆</span>
+    </a>
+    <a href="#letter" class="mobile-nav-item" data-section="letter">
+      <span class="mnav-icon">💌</span>
+      <span class="mnav-text">情书</span>
+    </a>
+    <a href="#gifts" class="mobile-nav-item" data-section="gifts">
+      <span class="mnav-icon">🎁</span>
+      <span class="mnav-text">礼券</span>
+    </a>
+  </nav>
+
+  <!-- 照片放大 Lightbox 弹窗（支持左右滑动切换） -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="回忆照片详情">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-card" id="lightbox-card">
+      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="关闭">✕</button>
+      <div class="lightbox-media" id="lightbox-media"></div>
+      <div class="lightbox-info">
+        <div class="lightbox-meta">
+          <span id="lightbox-date"></span>
+          <span>·</span>
+          <span id="lightbox-location"></span>
+        </div>
+        <h3 class="lightbox-title" id="lightbox-title"></h3>
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+      </div>
+      <div class="lightbox-nav">
+        <button id="lightbox-prev" class="btn-glass-sm" type="button">← 上一张</button>
+        <button id="lightbox-next" class="btn-glass-sm" type="button">下一张 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="./config.js"></script>
+  <script src="./js/confetti.js"></script>
+  <script src="./js/audio.js"></script>
+  <script src="./js/fireworks.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
